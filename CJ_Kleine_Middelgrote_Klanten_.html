@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Journey – ASITO Kleine & Middelgrote Klanten</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        /* Top Bar with Logo */
+        .top-bar {
+            background: white;
+            padding: 15px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .asito-logo {
+            height: 50px;
+            font-size: 32px;
+            font-weight: 700;
+            color: #004C97;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .asito-logo::before {
+            content: "●";
+            color: #FFB800;
+            font-size: 20px;
+        }
+        
+        /* Navigation */
+        .phase-nav {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+        
+        .nav-button {
+            background: linear-gradient(135deg, #004C97 0%, #003366 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .nav-button:hover {
+            background: linear-gradient(135deg, #FFB800 0%, #FFA500 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255,184,0,0.4);
+        }
+        
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            background: white;
+        }
+        
+        /* Premium Header */
+        .header {
+            background: linear-gradient(135deg, #004C97 0%, #003366 100%);
+            color: white;
+            padding: 60px 60px 40px;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+        }
+        
+        .header h1 strong {
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .meta-info {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .meta-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .meta-item .label {
+            font-size: 0.85em;
+            opacity: 0.8;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        
+        .meta-item .value {
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+        
+        /* Emotion Curve Section */
+        .emotion-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 50px 60px;
+            border-bottom: 3px solid #e9ecef;
+        }
+        
+        .emotion-section h2 {
+            font-size: 2em;
+            color: #004C97;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .emotion-section h2 i {
+            color: #FFB800;
+        }
+        
+        .emotion-description {
+            font-size: 1.05em;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .emotion-curve-container {
+            position: relative;
+            height: 400px;
+            margin: 40px 0;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .curve-svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .curve-line {
+            fill: none;
+            stroke: #FFB800;
+            stroke-width: 4;
+            filter: drop-shadow(0 3px 6px rgba(255,184,0,0.3));
+        }
+        
+        .curve-point {
+            fill: #FFB800;
+            stroke: white;
+            stroke-width: 3;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .curve-point:hover {
+            fill: #004C97;
+            r: 10;
+        }
+        
+        .curve-label {
+            font-size: 0.85em;
+            fill: #666;
+            text-anchor: middle;
+            font-weight: 600;
+        }
+        
+        .phase-label {
+            font-size: 0.95em;
+            fill: #004C97;
+            font-weight: 700;
+            text-anchor: middle;
+            cursor: pointer;
+            transition: fill 0.3s ease;
+        }
+        
+        .phase-label:hover {
+            fill: #FFB800;
+        }
+        
+        .axis-line {
+            stroke: #ddd;
+            stroke-width: 2;
+        }
+        
+        .axis-label {
+            font-size: 0.85em;
+            fill: #999;
+            font-weight: 500;
+        }
+        
+        .grid-line {
+            stroke: #f0f0f0;
+            stroke-width: 1;
+            stroke-dasharray: 5,5;
+        }
+        
+        /* Journey Phases */
+        .journey-section {
+            padding: 40px 60px 60px;
+        }
+        
+        .phase-wrapper {
+            margin-bottom: 60px;
+            scroll-margin-top: 100px;
+        }
+        
+        .phase-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .phase-card:hover {
+            box-shadow: 0 12px 40px rgba(0,76,151,0.15);
+            transform: translateY(-4px);
+        }
+        
+        .phase-header-banner {
+            background: linear-gradient(135deg, #004C97 0%, #003366 100%);
+            color: white;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .phase-icon {
+            font-size: 64px;
+            color: #FFB800;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .phase-header-content {
+            flex: 1;
+        }
+        
+        .phase-number {
+            font-size: 0.9em;
+            font-weight: 700;
+            opacity: 0.8;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        
+        .phase-title {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .phase-subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .phase-duration {
+            font-size: 0.95em;
+            opacity: 0.8;
+            font-style: italic;
+        }
+        
+        /* Teams Section */
+        .teams-banner {
+            background: rgba(255, 184, 0, 0.1);
+            padding: 20px 40px;
+            border-left: 5px solid #FFB800;
+            margin: 0 40px 30px 40px;
+        }
+        
+        .teams-banner h3 {
+            color: #004C97;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .teams-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .team-badge {
+            background: white;
+            color: #004C97;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            border: 2px solid #FFB800;
+        }
+        
+        /* Visual Section */
+        .visual-section {
+            margin: 0 40px 30px 40px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 12px;
+            padding: 30px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .visual-placeholder {
+            background: linear-gradient(135deg, #004C97 0%, #003366 100%);
+            height: 250px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .visual-placeholder i {
+            font-size: 64px;
+            color: #FFB800;
+            margin-bottom: 20px;
+        }
+        
+        .visual-placeholder h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .visual-placeholder p {
+            font-size: 0.95em;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+        
+        .phase-content {
+            padding: 40px;
+        }
+        
+        .phase-sections {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .phase-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #004C97;
+        }
+        
+        .section-title {
+            font-size: 0.95em;
+            font-weight: 700;
+            color: #004C97;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #FFB800;
+        }
+        
+        .section-content {
+            font-size: 0.95em;
+            line-height: 1.7;
+            color: #2c3e50;
+        }
+        
+        .section-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .section-list li {
+            padding: 8px 0 8px 25px;
+            position: relative;
+            line-height: 1.6;
+        }
+        
+        .section-list li::before {
+            content: "▸";
+            position: absolute;
+            left: 5px;
+            color: #FFB800;
+            font-weight: bold;
+        }
+        
+        /* Full width sections */
+        .phase-section-full {
+            grid-column: 1 / -1;
+        }
+        
+        /* Quote box */
+        .quote-box {
+            background: #fff;
+            border-left: 4px solid #FFB800;
+            padding: 20px 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .quote-box .quote-text {
+            font-style: italic;
+            color: #2c3e50;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .quote-box .quote-author {
+            font-weight: 600;
+            color: #004C97;
+            font-size: 0.9em;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 60px;
+            text-align: center;
+        }
+        
+        .footer p {
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+        
+        /* Print styles */
+        @media print {
+            .top-bar {
+                position: relative;
+            }
+            .phase-card {
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar with Logo -->
+    <div class="top-bar">
+        <div class="asito-logo">ASITO</div>
+        <nav class="phase-nav">
+            <a href="#fase1" class="nav-button">Lead/Awareness</a>
+            <a href="#fase2" class="nav-button">Offerte</a>
+            <a href="#fase3" class="nav-button">Opstart</a>
+            <a href="#fase4" class="nav-button">Beheer</a>
+            <a href="#fase5" class="nav-button">Facturatie</a>
+            <a href="#fase6" class="nav-button">Evaluatie</a>
+            <a href="#fase7" class="nav-button">Verlenging</a>
+            <a href="#fase8" class="nav-button">Exit</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Customer Journey <strong>Kleine & Middelgrote Klanten</strong></h1>
+            <div class="subtitle">
+                <p><strong>Customer Journey 1.0 – Kleine & Middelgrote Klanten</strong></p>
+                <p>Gebaseerd op interne interviews met ASITO-medewerkers en operationele data | Plan 2025</p>
+            </div>
+            
+            <div class="meta-info">
+                <div class="meta-item">
+                    <div class="label">Klantgroep</div>
+                    <div class="value">Kleine & Middelgrote Klanten</div>
+                </div>
+                <div class="meta-item">
+                    <div class="label">Contractomvang</div>
+                    <div class="value">&lt; €500.000</div>
+                </div>
+                <div class="meta-item">
+                    <div class="label">Analysemethode</div>
+                    <div class="value">Van Dijk Model</div>
+                </div>
+                <div class="meta-item">
+                    <div class="label">Databronnen</div>
+                    <div class="value">Interne Interviews</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emotion Curve -->
+        <div class="emotion-section">
+            <h2><i class="fas fa-chart-line"></i> Klanttevredenheid & Motivatiecurve</h2>
+            <p class="emotion-description">
+                De onderstaande curve toont de gemiddelde emotionele beleving en tevredenheid van kleine en middelgrote klanten 
+                gedurende hun gehele journey met ASITO. De curve is gebaseerd op interne interviewdata uit gesprekken 
+                met ASITO-medewerkers en operationele analyses. De emotiecurve is intern grotendeels gelijk ingeschat voor 
+                beide klantgroepen. Het verschil zit niet in de curve zelf, maar in de onderliggende drivers: waar kleine 
+                klanten snelheid en directe respons waarderen, hechten strategische klanten meer waarde aan structuur en 
+                kwaliteit. Klik op een faselabel om direct naar die fase te springen.
+            </p>
+            
+            <div class="emotion-curve-container">
+                <svg class="curve-svg" viewBox="0 0 1000 350">
+                    <!-- Grid lines -->
+                    <line class="grid-line" x1="50" y1="80" x2="950" y2="80"/>
+                    <line class="grid-line" x1="50" y1="140" x2="950" y2="140"/>
+                    <line class="grid-line" x1="50" y1="200" x2="950" y2="200"/>
+                    <line class="grid-line" x1="50" y1="260" x2="950" y2="260"/>
+                    
+                    <!-- Axes -->
+                    <line class="axis-line" x1="50" y1="280" x2="950" y2="280"/>
+                    <line class="axis-line" x1="50" y1="50" x2="50" y2="280"/>
+                    
+                    <!-- Y-axis labels -->
+                    <text class="axis-label" x="25" y="55">Hoog</text>
+                    <text class="axis-label" x="12" y="145">Gemiddeld</text>
+                    <text class="axis-label" x="25" y="285">Laag</text>
+                    
+                    <!-- Emotion curve path - 8 phases -->
+                    <path class="curve-line" d="M 125,124 
+                        C 170,121 200,119 237,118
+                        C 280,117 320,115 362,115
+                        C 400,125 440,135 487,145
+                        C 530,153 570,160 612,165
+                        C 650,162 690,158 737,155
+                        C 780,148 820,140 862,135
+                        C 900,134 930,133 962,133"/>
+                    
+                    <!-- Data points - 8 phases -->
+                    <circle class="curve-point" cx="125" cy="124" r="8"/>
+                    <circle class="curve-point" cx="237" cy="118" r="8"/>
+                    <circle class="curve-point" cx="362" cy="115" r="8"/>
+                    <circle class="curve-point" cx="487" cy="145" r="8"/>
+                    <circle class="curve-point" cx="612" cy="165" r="8"/>
+                    <circle class="curve-point" cx="737" cy="155" r="8"/>
+                    <circle class="curve-point" cx="862" cy="135" r="8"/>
+                    <circle class="curve-point" cx="962" cy="133" r="8"/>
+                    
+                    <!-- Emotion labels -->
+                    <text class="curve-label" x="125" y="109">Nieuwsgierig</text>
+                    <text class="curve-label" x="237" y="103">Optimistisch</text>
+                    <text class="curve-label" x="362" y="100">Enthousiast</text>
+                    <text class="curve-label" x="487" y="130">Routine</text>
+                    <text class="curve-label" x="612" y="180">Kritisch</text>
+                    <text class="curve-label" x="737" y="140">Herstel</text>
+                    <text class="curve-label" x="862" y="120">Vertrouwd</text>
+                    <text class="curve-label" x="962" y="118">Professioneel</text>
+                    
+                    <!-- Phase labels - clickable -->
+                    <a href="#fase1">
+                        <text class="phase-label" x="125" y="310">Lead</text>
+                    </a>
+                    <a href="#fase2">
+                        <text class="phase-label" x="237" y="310">Offerte</text>
+                    </a>
+                    <a href="#fase3">
+                        <text class="phase-label" x="362" y="310">Opstart</text>
+                    </a>
+                    <a href="#fase4">
+                        <text class="phase-label" x="487" y="310">Beheer</text>
+                    </a>
+                    <a href="#fase5">
+                        <text class="phase-label" x="612" y="310">Facturatie</text>
+                    </a>
+                    <a href="#fase6">
+                        <text class="phase-label" x="737" y="310">Evaluatie</text>
+                    </a>
+                    <a href="#fase7">
+                        <text class="phase-label" x="862" y="310">Verlenging</text>
+                    </a>
+                    <a href="#fase8">
+                        <text class="phase-label" x="962" y="310">Exit</text>
+                    </a>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Journey Phases -->
+        <div class="journey-section">
+            
+            <!-- FASE 1: LEAD / AWARENESS -->
+            <div class="phase-wrapper" id="fase1">
+                <div class="phase-card">
+                    <div class="phase-header-banner">
+                        <div class="phase-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="phase-header-content">
+                            <div class="phase-number">FASE 1</div>
+                            <div class="phase-title">LEAD / AWARENESS</div>
+                            <div class="phase-subtitle">Marketing & Communicatie</div>
+                            <div class="phase-duration">Continu / lokale vindbaarheid</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Teams Section -->
+                    <div class="teams-banner">
+                        <h3><i class="fas fa-users"></i> Betrokken ASITO-teams</h3>
+                        <div class="teams-list">
+                            <span class="team-badge">Marketing & Communicatie</span>
+                            <span class="team-badge">Wedo (Customer Service)</span>
+                            <span class="team-badge">Regionale Sales</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Visual Section -->
+                    <div class="visual-section">
+                        <div class="visual-placeholder">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h4>Lokale Vindbaarheid & Online Aanwezigheid</h4>
+                            <p>Visuele weergave van ASITO's lokale SEO-aanpak, Google Ads-campagnes voor specifieke regio's en de website die lokale ondernemers bereikt via zoekopdrachten zoals "schoonmaak [plaats]".</p>
+                        </div>
+                    </div>
+                    
+                    <div class="phase-content">
+                        <div class="phase-sections">
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-bullseye"></i>
+                                    Klantverwachting
+                                </div>
+                                <div class="section-content">
+                                    Oriëntatie op betrouwbare schoonmaakpartners via online kanalen, events en netwerk. Kleine klanten zoeken lokale bereikbaarheid en snelle respons op offerteaanvragen.
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-tasks"></i>
+                                    Asito-acties
+                                </div>
+                                <ul class="section-list">
+                                    <li>SEO-optimalisatie voor lokale zoekopdrachten</li>
+                                    <li>Google Ads gericht op "schoonmaak [plaats]"</li>
+                                    <li>LinkedIn-campagnes voor lokale ondernemers</li>
+                                    <li>Website met sectorpagina's en cases</li>
+                                    <li>Wedo handelt offerteaanvragen af</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-hand-pointer"></i>
+                                    Touchpoints
+                                </div>
+                                <div class="section-content">
+                                    Website + sectorpagina's • Google Ads • LinkedIn • Telefoon • E-mail
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-heart"></i>
+                                    Emotie
+                                </div>
+                                <div class="section-content">
+                                    Nieuwsgierigheid → Vertrouwen
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section phase-section-full">
+                                <div class="section-title">
+                                    <i class="fas fa-star"></i>
+                                    Moments of Truth
+                                </div>
+                                <ul class="section-list">
+                                    <li><strong>⭐⭐⭐</strong> Reactiesnelheid – respons binnen 1 dag op offerteaanvraag</li>
+                                    <li><strong>⭐⭐</strong> Lokale vindbaarheid – SEO voor "schoonmaak [plaats]"</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-cogs"></i>
+                                    Systemen
+                                </div>
+                                <div class="section-content">
+                                    HubSpot, CRM, Google Analytics
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-lightbulb"></i>
+                                    Verbeterkansen
+                                </div>
+                                <div class="section-content">
+                                    Geautomatiseerde respons bij offerteaanvragen voor snellere reactie
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section phase-section-full">
+                                <div class="quote-box">
+                                    <div class="quote-text">
+                                        "Bij kleinere klanten speelt SEO en lokale zoekopdrachten ('schoonmaak Almelo') een grote rol. Deze klanten oriënteren zich vooral via Google en zoeken naar snelle bereikbaarheid en reactie op hun offerteaanvraag."
+                                    </div>
+                                    <div class="quote-author">— Vincent Boone, Manager Marketing & Communicatie</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FASE 2: OFFERTE -->
+            <div class="phase-wrapper" id="fase2">
+                <div class="phase-card">
+                    <div class="phase-header-banner">
+                        <div class="phase-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="phase-header-content">
+                            <div class="phase-number">FASE 2</div>
+                            <div class="phase-title">OFFERTE</div>
+                            <div class="phase-subtitle">Commercieel Support Specialisme, Regionale Sales</div>
+                            <div class="phase-duration">1-2 weken</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Teams Section -->
+                    <div class="teams-banner">
+                        <h3><i class="fas fa-users"></i> Betrokken ASITO-teams</h3>
+                        <div class="teams-list">
+                            <span class="team-badge">Commercieel Support Specialisme (9 medewerkers)</span>
+                            <span class="team-badge">Regionale Sales</span>
+                            <span class="team-badge">Calculator</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Visual Section -->
+                    <div class="visual-section">
+                        <div class="visual-placeholder">
+                            <i class="fas fa-handshake"></i>
+                            <h4>Snelle Offerte & Persoonlijk Contact</h4>
+                            <p>Beeld van het Commercieel Support Specialisme-team dat offertes opstelt in AFAS, de calculator die pricing bepaalt en Regionale Sales die persoonlijk contact onderhoudt met klanten voor toelichting.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="phase-content">
+                        <div class="phase-sections">
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-bullseye"></i>
+                                    Klantverwachting
+                                </div>
+                                <div class="section-content">
+                                    Snelle, duidelijke offerte met transparante prijsopbouw. Persoonlijk contact en bereikbaarheid voor vragen.
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-tasks"></i>
+                                    Asito-acties
+                                </div>
+                                <ul class="section-list">
+                                    <li>Commercieel Support Specialisme (9 pers) handelt offerteaanvragen af</li>
+                                    <li>Regionale Sales voor persoonlijk contact</li>
+                                    <li>Calculator bepaalt pricing</li>
+                                    <li>Standaard offerteformat in AFAS</li>
+                                    <li>Telefonische nabellen voor toelichting</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-hand-pointer"></i>
+                                    Touchpoints
+                                </div>
+                                <div class="section-content">
+                                    Offerte (e-mail) • Telefoon • CRM • AFAS
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-heart"></i>
+                                    Emotie
+                                </div>
+                                <div class="section-content">
+                                    Verwachting → Vertrouwen → Beslissing
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section phase-section-full">
+                                <div class="section-title">
+                                    <i class="fas fa-star"></i>
+                                    Moments of Truth
+                                </div>
+                                <ul class="section-list">
+                                    <li><strong>⭐⭐⭐</strong> Snelheid offerte – binnen 1-2 werkdagen</li>
+                                    <li><strong>⭐⭐</strong> Transparantie prijs – duidelijke opbouw</li>
+                                    <li><strong>⭐</strong> Bereikbaarheid voor vragen</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-cogs"></i>
+                                    Systemen
+                                </div>
+                                <div class="section-content">
+                                    AFAS, CRM, Outlook
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-lightbulb"></i>
+                                    Verbeterkansen
+                                </div>
+                                <div class="section-content">
+                                    Digitale offerte-tool voor realtime prijsinzicht en snellere verzending
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section phase-section-full">
+                                <div class="quote-box">
+                                    <div class="quote-text">
+                                        "Veel tijd gaat naar handmatige calculaties en opstellen van offertes. Dit zou deels door AI ondersteund kunnen worden. Het team Commercieel Support Specialisme bestaat uit 9 medewerkers die offerteaanvragen afhandelen – snelheid en duidelijkheid zijn cruciaal voor deze klantgroep."
+                                    </div>
+                                    <div class="quote-author">— Cherish Voshaar, Teamleider Commercieel Support</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FASE 3: OPSTART -->
+            <div class="phase-wrapper" id="fase3">
+                <div class="phase-card">
+                    <div class="phase-header-banner">
+                        <div class="phase-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="phase-header-content">
+                            <div class="phase-number">FASE 3</div>
+                            <div class="phase-title">OPSTART</div>
+                            <div class="phase-subtitle">Commercieel Support Specialisme, Objectleiding</div>
+                            <div class="phase-duration">1-2 weken</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Teams Section -->
+                    <div class="teams-banner">
+                        <h3><i class="fas fa-users"></i> Betrokken ASITO-teams</h3>
+                        <div class="teams-list">
+                            <span class="team-badge">Commercieel Support Specialisme (Operatie)</span>
+                            <span class="team-badge">Objectleiding</span>
+                            <span class="team-badge">Finance (AFAS-inrichting)</span>
+                            <span class="team-badge">Regionale Sales</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Visual Section -->
+                    <div class="visual-section">
+                        <div class="visual-placeholder">
+                            <i class="fas fa-clipboard-list"></i>
+                            <h4>Snelle Implementatie & Eerste Werkdag</h4>
+                            <p>Beeld van de objectleider die de locatie bezoekt, werkprogramma's opstelt, instructies geeft aan medewerkers en zorgt voor een soepele eerste werkdag bij de klant.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="phase-content">
+                        <div class="phase-sections">
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-bullseye"></i>
+                                    Klantverwachting
+                                </div>
+                                <div class="section-content">
+                                    Snelle start zonder gedoe. Eén aanspreekpunt (objectleider), duidelijke afspraken en correcte uitvoering vanaf dag 1.
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-tasks"></i>
+                                    Asito-acties
+                                </div>
+                                <ul class="section-list">
+                                    <li>Commercieel Support Specialisme (operatie) bereidt opstart voor</li>
+                                    <li>Objectleider voert intake uit op locatie</li>
+                                    <li>Werkprogramma opstellen en personeel inplannen</li>
+                                    <li>Inrichting in AFAS (contract, facturatie)</li>
+                                    <li>Eerste werkdag: objectleider aanwezig voor instructie</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-hand-pointer"></i>
+                                    Touchpoints
+                                </div>
+                                <div class="section-content">
+                                    On-site bezoek • Telefoon • E-mail • TOPdesk
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-heart"></i>
+                                    Emotie
+                                </div>
+                                <div class="section-content">
+                                    Spanning → Vertrouwen → Opluchting
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section phase-section-full">
+                                <div class="section-title">
+                                    <i class="fas fa-star"></i>
+                                    Moments of Truth
+                                </div>
+                                <ul class="section-list">
+                                    <li><strong>⭐⭐⭐</strong> Eerste werkdag – bepaalt vertrouwen in samenwerking</li>
+                                    <li><strong>⭐⭐</strong> Objectleider-klik – persoonlijke aansluiting met klant</li>
+                                    <li><strong>⭐</strong> Snelheid opstart – binnen 1-2 weken operationeel</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-cogs"></i>
+                                    Systemen
+                                </div>
+                                <div class="section-content">
+                                    AFAS, TOPdesk, SharePoint
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-lightbulb"></i>
+                                    Verbeterkansen
+                                </div>
+                                <div class="section-content">
+                                    Gestandaardiseerde opstartchecklist en digitale inwerkmodule voor medewerkers
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section phase-section-full">
+                                <div class="quote-box">
+                                    <div class="quote-text">
+                                        "Het team Commercieel Support Specialisme heeft twee subteams: beheer (calculaties, aanpassingen) en operatie (werkprogramma's aanpassen, opstarts ondersteunen). Bij kleine klanten is de opstart veel sneller dan bij strategische klanten – vaak binnen 1-2 weken operationeel."
+                                    </div>
+                                    <div class="quote-author">— Cherish Voshaar, Teamleider Commercieel Support</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FASE 4: BEHEER -->
+            <div class="phase-wrapper" id="fase4">
+                <div class="phase-card">
+                    <div class="phase-header-banner">
+                        <div class="phase-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="phase-header-content">
+                            <div class="phase-number">FASE 4</div>
+                            <div class="phase-title">BEHEER</div>
+                            <div class="phase-subtitle">Objectleiding, Commercieel Support Specialisme</div>
+                            <div class="phase-duration">Looptijd contract (vaak 1-3 jaar)</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Teams Section -->
+                    <div class="teams-banner">
+                        <h3><i class="fas fa-users"></i> Betrokken ASITO-teams</h3>
+                        <div class="teams-list">
+                            <span class="team-badge">Objectleiding</span>
+                            <span class="team-badge">Commercieel Support Specialisme</span>
+                            <span class="team-badge">Regionale Sales</span>
+                            <span class="team-badge">Contract & Service Desk</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Visual Section -->
+                    <div class="visual-section">
+                        <div class="visual-placeholder">
+                            <i class="fas fa-user-check"></i>
+                            <h4>Dagelijkse Uitvoering & Kwaliteitsbewaking</h4>
+                            <p>Beeld van ASITO-medewerkers tijdens dagelijks schoonmaakwerk, de objectleider die kwaliteit controleert en proactief contact onderhoudt met de klant via bezoeken en TOPdesk-meldingen.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="phase-content">
+                        <div class="phase-sections">
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-bullseye"></i>
+                                    Klantverwachting
+                                </div>
+                                <div class="section-content">
+                                    Stabiele uitvoering, laagdrempelig contact met objectleider, snelle respons bij meldingen, en consistent resultaat zonder verrassingen.
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-tasks"></i>
+                                    Asito-acties
+                                </div>
+                                <ul class="section-list">
+                                    <li>Objectleider voert dagelijkse operatie uit en controleert kwaliteit</li>
+                                    <li>Periodieke bezoeken en check-ins met klant</li>
+                                    <li>Meldingen via TOPdesk worden direct opgepakt</li>
+                                    <li>Commercieel Support Specialisme ondersteunt bij wijzigingen</li>
+                                    <li>Regionale Sales blijft beschikbaar voor advies</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-hand-pointer"></i>
+                                    Touchpoints
+                                </div>
+                                <div class="section-content">
+                                    TOPdesk • Telefoon • On-site bezoeken • E-mail • WhatsApp (soms)
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-heart"></i>
+                                    Emotie
+                                </div>
+                                <div class="section-content">
+                                    Vertrouwen → Routine → Tevredenheid
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section phase-section-full">
+                                <div class="section-title">
+                                    <i class="fas fa-star"></i>
+                                    Moments of Truth
+                                </div>
+                                <ul class="section-list">
+                                    <li><strong>⭐⭐⭐</strong> Eerste verstoring – hoe snel pakt objectleider dit op?</li>
+                                    <li><strong>⭐⭐</strong> Proactieve communicatie – periodieke check-ins objectleider</li>
+                                    <li><strong>⭐</strong> Consistente kwaliteit – elke werkdag hetzelfde niveau</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-cogs"></i>
+                                    Systemen
+                                </div>
+                                <div class="section-content">
+                                    TOPdesk, AFAS, SharePoint
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-lightbulb"></i>
+                                    Verbeterkansen
+                                </div>
+                                <div class="section-content">
+                                    Klantportaal voor realtime inzicht in werkzaamheden en kwaliteitsrapportages
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section phase-section-full">
+                                <div class="quote-box">
+                                    <div class="quote-text">
+                                        "Bij kleine en middelgrote klanten is de objectleider het belangrijkste aanspreekpunt. Deze persoonlijke relatie is cruciaal – klanten bellen vaak direct met de objectleider bij vragen of wijzigingen. TOPdesk wordt gebruikt voor meldingen, maar het persoonlijke contact maakt het verschil."
+                                    </div>
+                                    <div class="quote-author">— Meerdere ASITO-medewerkers uit interviews</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FASE 5: FACTURATIE -->
+            <div class="phase-wrapper" id="fase5">
+                <div class="phase-card">
+                    <div class="phase-header-banner">
+                        <div class="phase-icon">
+                            <i class="fas fa-euro-sign"></i>
+                        </div>
+                        <div class="phase-header-content">
+                            <div class="phase-number">FASE 5</div>
+                            <div class="phase-title">FACTURATIE</div>
+                            <div class="phase-subtitle">Finance, Commercieel Support Specialisme</div>
+                            <div class="phase-duration">Maandelijks</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Teams Section -->
+                    <div class="teams-banner">
+                        <h3><i class="fas fa-users"></i> Betrokken ASITO-teams</h3>
+                        <div class="teams-list">
+                            <span class="team-badge">Finance / Debiteuren</span>
+                            <span class="team-badge">Commercieel Support Specialisme</span>
+                            <span class="team-badge">Contract & Service Desk</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Visual Section -->
+                    <div class="visual-section">
+                        <div class="visual-placeholder">
+                            <i class="fas fa-file-invoice"></i>
+                            <h4>Correcte & Tijdige Facturatie</h4>
+                            <p>Visuele weergave van AFAS-systeem, automatische factuurverwerking, en het belang van correcte facturatie voor behoud van vertrouwen bij kleine en middelgrote klanten.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="phase-content">
+                        <div class="phase-sections">
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-bullseye"></i>
+                                    Klantverwachting
+                                </div>
+                                <div class="section-content">
+                                    Factuur op tijd, correct bedrag, duidelijke omschrijving. Bij kleine klanten is factuur vaak eenvoudiger (1 locatie, vast tarief), maar fouten zijn zeer zichtbaar.
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-tasks"></i>
+                                    Asito-acties
+                                </div>
+                                <ul class="section-list">
+                                    <li>Finance genereert facturen automatisch uit AFAS</li>
+                                    <li>Commercieel Support Specialisme controleert bij twijfel</li>
+                                    <li>Verzending per e-mail naar klant</li>
+                                    <li>Bij vragen: Contract & Service Desk helpt</li>
+                                    <li>Debiteuren volgt betalingen op</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-hand-pointer"></i>
+                                    Touchpoints
+                                </div>
+                                <div class="section-content">
+                                    E-mail (factuur) • AFAS • Telefoon (bij vragen)
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-heart"></i>
+                                    Emotie
+                                </div>
+                                <div class="section-content">
+                                    Neutraal → Geïrriteerd (bij fouten) → Opluchting (bij snelle oplossing)
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section phase-section-full">
+                                <div class="section-title">
+                                    <i class="fas fa-star"></i>
+                                    Moments of Truth
+                                </div>
+                                <ul class="section-list">
+                                    <li><strong>⭐⭐⭐</strong> Foutieve factuur – test responsiviteit en klantvriendelijkheid</li>
+                                    <li><strong>⭐⭐</strong> Tijdigheid factuur – verwachting vaste factuurdatum</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-cogs"></i>
+                                    Systemen
+                                </div>
+                                <div class="section-content">
+                                    AFAS, Outlook
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-lightbulb"></i>
+                                    Verbeterkansen
+                                </div>
+                                <div class="section-content">
+                                    Automatische controle op afwijkingen en klantportaal voor inzicht in factuurhistorie
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section phase-section-full">
+                                <div class="quote-box">
+                                    <div class="quote-text">
+                                        "Contractbeheer omvat facturatie, adreswijzigingen, inkooporders, verkooprelaties en kortingen. Ook de servicedesk handelt klachten, vragen, orders en offertes af. Bij kleine klanten zijn facturen vaak eenvoudiger, maar fouten worden sneller opgemerkt omdat het om kleinere bedragen gaat."
+                                    </div>
+                                    <div class="quote-author">— Patricia Vodegel, Medewerker Contract & Service Desk</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FASE 6: EVALUATIE -->
+            <div class="phase-wrapper" id="fase6">
+                <div class="phase-card">
+                    <div class="phase-header-banner">
+                        <div class="phase-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="phase-header-content">
+                            <div class="phase-number">FASE 6</div>
+                            <div class="phase-title">EVALUATIE</div>
+                            <div class="phase-subtitle">Objectleiding, Regionale Sales</div>
+                            <div class="phase-duration">Halfjaarlijks / jaarlijks</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Teams Section -->
+                    <div class="teams-banner">
+                        <h3><i class="fas fa-users"></i> Betrokken ASITO-teams</h3>
+                        <div class="teams-list">
+                            <span class="team-badge">Objectleiding</span>
+                            <span class="team-badge">Regionale Sales</span>
+                            <span class="team-badge">Commercieel Support Specialisme</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Visual Section -->
+                    <div class="visual-section">
+                        <div class="visual-placeholder">
+                            <i class="fas fa-thumbs-up"></i>
+                            <h4>Evaluatie & Tevredenheidsgesprek</h4>
+                            <p>Beeld van informeel evaluatiegesprek tussen objectleider en klant, bespreking van tevredenheid en verbeterpunten, en het onderhouden van de persoonlijke relatie.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="phase-content">
+                        <div class="phase-sections">
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-bullseye"></i>
+                                    Klantverwachting
+                                </div>
+                                <div class="section-content">
+                                    Laagdrempelig gesprek over tevredenheid, geen formele rapportages maar wel luisterend oor voor feedback en wensen.
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-tasks"></i>
+                                    Asito-acties
+                                </div>
+                                <ul class="section-list">
+                                    <li>Objectleider voert informele evaluaties uit</li>
+                                    <li>Regionale Sales belt periodiek voor check-in</li>
+                                    <li>Tevredenheidspeiling via e-mail of telefoon</li>
+                                    <li>Bespreking verbeterpunten en wensen</li>
+                                    <li>Registratie in CRM of TOPdesk</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-hand-pointer"></i>
+                                    Touchpoints
+                                </div>
+                                <div class="section-content">
+                                    Telefoon • On-site gesprek • E-mail • TOPdesk
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-heart"></i>
+                                    Emotie
+                                </div>
+                                <div class="section-content">
+                                    Gewaardeerd → Tevreden → Bevestigd vertrouwen
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section phase-section-full">
+                                <div class="section-title">
+                                    <i class="fas fa-star"></i>
+                                    Moments of Truth
+                                </div>
+                                <ul class="section-list">
+                                    <li><strong>⭐⭐⭐</strong> Luisterend oor – nemen we feedback serieus?</li>
+                                    <li><strong>⭐⭐</strong> Opvolging – worden afspraken nagekomen?</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-cogs"></i>
+                                    Systemen
+                                </div>
+                                <div class="section-content">
+                                    CRM, TOPdesk
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-lightbulb"></i>
+                                    Verbeterkansen
+                                </div>
+                                <div class="section-content">
+                                    Geautomatiseerde tevredenheidspeiling en betere registratie van feedback
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section phase-section-full">
+                                <div class="quote-box">
+                                    <div class="quote-text">
+                                        "Telefoongesprekken en check-ins na projecten zijn belangrijk. Ook evaluatie-e-mails bij verlenging en TOPdesk-terugkoppeling. Bij kleine klanten zijn evaluaties vaak informeler – de objectleider heeft regelmatig contact en pikt signalen op tijdens werkbezoeken."
+                                    </div>
+                                    <div class="quote-author">— Meerdere ASITO-medewerkers uit interviews</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FASE 7: VERLENGING -->
+            <div class="phase-wrapper" id="fase7">
+                <div class="phase-card">
+                    <div class="phase-header-banner">
+                        <div class="phase-icon">
+                            <i class="fas fa-sync"></i>
+                        </div>
+                        <div class="phase-header-content">
+                            <div class="phase-number">FASE 7</div>
+                            <div class="phase-title">VERLENGING</div>
+                            <div class="phase-subtitle">Regionale Sales, Commercieel Support Specialisme</div>
+                            <div class="phase-duration">2-3 maanden voor afloop</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Teams Section -->
+                    <div class="teams-banner">
+                        <h3><i class="fas fa-users"></i> Betrokken ASITO-teams</h3>
+                        <div class="teams-list">
+                            <span class="team-badge">Regionale Sales</span>
+                            <span class="team-badge">Commercieel Support Specialisme</span>
+                            <span class="team-badge">Objectleiding</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Visual Section -->
+                    <div class="visual-section">
+                        <div class="visual-placeholder">
+                            <i class="fas fa-handshake"></i>
+                            <h4>Contractverlenging & Continuïteit</h4>
+                            <p>Beeld van verlengingsgesprek tussen Regionale Sales en klant, nieuwe offertebespreking en het waarborgen van continuïteit in de samenwerking zonder nieuwe aanbesteding.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="phase-content">
+                        <div class="phase-sections">
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-bullseye"></i>
+                                    Klantverwachting
+                                </div>
+                                <div class="section-content">
+                                    Eenvoudige verlenging zonder veel gedoe, tenzij ontevreden. Verwachting: verlenging tegen vergelijkbaar tarief, geen verrassingen.
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-tasks"></i>
+                                    Asito-acties
+                                </div>
+                                <ul class="section-list">
+                                    <li>Regionale Sales signaleert expiratie 2-3 maanden vooraf</li>
+                                    <li>Verlengingsgesprek over tevredenheid en voorwaarden</li>
+                                    <li>Commercieel Support Specialisme bereidt nieuwe offerte voor</li>
+                                    <li>Aanpassing tarief indien nodig (indexering)</li>
+                                    <li>Nieuwe overeenkomst wordt opgesteld en getekend</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-hand-pointer"></i>
+                                    Touchpoints
+                                </div>
+                                <div class="section-content">
+                                    Telefoon • E-mail • On-site gesprek • Offerte • Contract
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-heart"></i>
+                                    Emotie
+                                </div>
+                                <div class="section-content">
+                                    Vertrouwen → Afweging → Opluchting (bij verlenging)
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section phase-section-full">
+                                <div class="section-title">
+                                    <i class="fas fa-star"></i>
+                                    Moments of Truth
+                                </div>
+                                <ul class="section-list">
+                                    <li><strong>⭐⭐⭐</strong> Tevredenheid afgelopen periode – bepaalt verlengingsbeslissing</li>
+                                    <li><strong>⭐⭐</strong> Prijs-kwaliteitverhouding – is verlenging aantrekkelijk?</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-cogs"></i>
+                                    Systemen
+                                </div>
+                                <div class="section-content">
+                                    CRM, AFAS, Outlook
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-lightbulb"></i>
+                                    Verbeterkansen
+                                </div>
+                                <div class="section-content">
+                                    Automatische signalering expiratie en proactieve verlengingsaanbieding
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section phase-section-full">
+                                <div class="quote-box">
+                                    <div class="quote-text">
+                                        "Bij kleine en middelgrote klanten verloopt verlenging vaak informeler dan bij strategische klanten. Als de klant tevreden is, wordt verlenging meestal snel geregeld met een telefoontje en nieuwe offerte. Het draait om de persoonlijke relatie en het vertrouwen dat is opgebouwd."
+                                    </div>
+                                    <div class="quote-author">— Meerdere ASITO-medewerkers uit interviews</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FASE 8: EXIT -->
+            <div class="phase-wrapper" id="fase8">
+                <div class="phase-card">
+                    <div class="phase-header-banner">
+                        <div class="phase-icon">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </div>
+                        <div class="phase-header-content">
+                            <div class="phase-number">FASE 8</div>
+                            <div class="phase-title">EXIT</div>
+                            <div class="phase-subtitle">Objectleiding, Commercieel Support Specialisme</div>
+                            <div class="phase-duration">1 maand</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Teams Section -->
+                    <div class="teams-banner">
+                        <h3><i class="fas fa-users"></i> Betrokken ASITO-teams</h3>
+                        <div class="teams-list">
+                            <span class="team-badge">Objectleiding</span>
+                            <span class="team-badge">Commercieel Support Specialisme</span>
+                            <span class="team-badge">Finance</span>
+                            <span class="team-badge">Regionale Sales</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Visual Section -->
+                    <div class="visual-section">
+                        <div class="visual-placeholder">
+                            <i class="fas fa-door-closed"></i>
+                            <h4>Nette Afronding & Exit</h4>
+                            <p>Beeld van professionele exit waarbij de objectleider het laatste werkoverleg voert, materiaal teruggeeft, administratie afrondt en een nette laatste indruk achterlaat.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="phase-content">
+                        <div class="phase-sections">
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-bullseye"></i>
+                                    Klantverwachting
+                                </div>
+                                <div class="section-content">
+                                    Nette afronding zonder problemen. Klant verwacht: correcte eindafrekening, teruggave materiaal, geen openstaande zaken.
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-tasks"></i>
+                                    Asito-acties
+                                </div>
+                                <ul class="section-list">
+                                    <li>Objectleider informeert klant over afloop</li>
+                                    <li>Laatste werkdag: teruggave materiaal en sleutels</li>
+                                    <li>Finance stuurt eindafrekening</li>
+                                    <li>Commercieel Support Specialisme zorgt voor administratieve afsluiting</li>
+                                    <li>Optioneel: exit-evaluatie voor feedback</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-hand-pointer"></i>
+                                    Touchpoints
+                                </div>
+                                <div class="section-content">
+                                    Telefoon • E-mail • On-site afronding • Eindafrekening
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-heart"></i>
+                                    Emotie
+                                </div>
+                                <div class="section-content">
+                                    Neutraal → Opluchting (bij nette exit) of Frustratie (bij problemen)
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section phase-section-full">
+                                <div class="section-title">
+                                    <i class="fas fa-star"></i>
+                                    Moments of Truth
+                                </div>
+                                <ul class="section-list">
+                                    <li><strong>⭐⭐⭐</strong> Nette afronding – laatste indruk blijft hangen</li>
+                                    <li><strong>⭐⭐</strong> Correcte eindafrekening – geen nakomende verrassingen</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-cogs"></i>
+                                    Systemen
+                                </div>
+                                <div class="section-content">
+                                    AFAS, CRM
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section">
+                                <div class="section-title">
+                                    <i class="fas fa-lightbulb"></i>
+                                    Verbeterkansen
+                                </div>
+                                <div class="section-content">
+                                    Gestandaardiseerde exit-checklist en systematische exit-evaluatie voor leren
+                                </div>
+                            </div>
+                            
+                            <div class="phase-section phase-section-full">
+                                <div class="quote-box">
+                                    <div class="quote-text">
+                                        "Een professionele exit is belangrijk voor ASITO's reputatie. Ook al is het contract afgelopen, de manier waarop we afscheid nemen bepaalt wat de klant over ons vertelt aan anderen. Bij kleine klanten blijft de relatie vaak persoonlijker, dus een nette afronding kan deuren openen voor toekomstige samenwerking."
+                                    </div>
+                                    <div class="quote-author">— Meerdere ASITO-medewerkers uit interviews</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Customer Journey Kleine & Middelgrote Klanten</strong></p>
+            <p>ASITO | Versie 1.0 - November 2025</p>
+            <p>Gebaseerd op interviews met ASITO-medewerkers en operationele data</p>
+            <p style="margin-top: 15px; font-size: 0.9em;">
+                Geïnterviewde medewerkers: Leo Wieling, Vincent Boone, Cherish Voshaar, Robin Ellenbroek, 
+                Patricia Vodegel, Francis Doek, Wouter Arkink, Jesse Siebert, Reinier Krijnen, Bianca Ahne
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>
